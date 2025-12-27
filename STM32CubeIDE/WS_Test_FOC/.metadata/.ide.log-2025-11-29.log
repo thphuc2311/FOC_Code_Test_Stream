@@ -1,0 +1,492 @@
+2025-11-29 13:04:40,217 [INFO] Activator:176 - 
+
+
+2025-11-29 13:04:40,223 [INFO] Activator:177 - !SESSION log4j initialized
+2025-11-29 13:04:45,187 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2025-11-29 13:04:45,488 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:45,489 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:45,490 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:46,308 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2025-11-29 13:04:46,333 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2025-11-29 13:04:46,333 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2025-11-29 13:04:46,333 [WARN] ApiDb:259 - Overriding images path with different value:  => C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2025-11-29 13:04:46,344 [INFO] ApiDb:250 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,345 [INFO] DbMcusAds:125 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,349 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-11-29 13:04:46,473 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2025-11-29 13:04:46,564 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2025-11-29 13:04:46,564 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2025-11-29 13:04:46,564 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2025-11-29 13:04:46,564 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,564 [INFO] ApiDb:250 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,564 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,564 [INFO] DbMcusAds:125 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,564 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,564 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,564 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-11-29 13:04:46,657 [INFO] MainPanel:274 - HeapMemory: 268435456
+2025-11-29 13:04:46,820 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2025-11-29 13:04:46,820 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2025-11-29 13:04:46,820 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2025-11-29 13:04:46,821 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,821 [INFO] ApiDb:250 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,821 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,821 [INFO] DbMcusAds:125 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/
+2025-11-29 13:04:46,821 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,821 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\Admin\.stmcufinder\plugins\mcufinder/ => C:\Users\Admin\.stmcufinder\plugins\mcufinder
+2025-11-29 13:04:46,822 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\Admin\.stmcufinder\plugins\mcufinder//mcu/cs/
+2025-11-29 13:04:46,845 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2025-11-29 13:04:46,847 [INFO] PluginManage:196 - Search for loadable plugins [exclusion list=, ]
+2025-11-29 13:04:46,849 [INFO] PluginManage:310 - Check plugin analytics
+2025-11-29 13:04:47,125 [INFO] AnalyticsPlugin:253 - Accepted Software Licenses: STM32CubeMX.6.15.0,STM32CubeMX.6.5.0
+2025-11-29 13:04:47,126 [INFO] AnalyticsPlugin:255 - Accepted CMSIS Pack Licenses: 
+2025-11-29 13:04:47,126 [INFO] AnalyticsPlugin:257 - Accepted Firmware Licenses: FW.F4.1.28.0
+2025-11-29 13:04:47,129 [INFO] PluginManage:359 - Loaded plugin analytics (category:tool,tabindex:-1)
+2025-11-29 13:04:47,129 [INFO] PluginManage:310 - Check plugin cadmodel
+2025-11-29 13:04:47,129 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:47,130 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:47,131 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:04:47,139 [INFO] CADModel:105 - Init CAD model plugin
+2025-11-29 13:04:47,139 [INFO] PluginManage:359 - Loaded plugin cadmodel (category:power,tabindex:5)
+2025-11-29 13:04:47,139 [INFO] PluginManage:310 - Check plugin clock
+2025-11-29 13:04:47,154 [INFO] PluginManage:359 - Loaded plugin clock (category:base,tabindex:2)
+2025-11-29 13:04:47,154 [INFO] PluginManage:310 - Check plugin ddr
+2025-11-29 13:04:47,157 [INFO] PluginManage:359 - Loaded plugin ddr (category:tool,tabindex:6)
+2025-11-29 13:04:47,157 [INFO] PluginManage:310 - Check plugin filemanager
+2025-11-29 13:04:47,322 [INFO] PluginManage:359 - Loaded plugin filemanager (category:base,tabindex:10)
+2025-11-29 13:04:47,323 [INFO] PluginManage:310 - Check plugin ipmanager
+2025-11-29 13:04:47,330 [INFO] PluginManage:359 - Loaded plugin ipmanager (category:base,tabindex:5)
+2025-11-29 13:04:47,330 [INFO] PluginManage:310 - Check plugin lpbam
+2025-11-29 13:04:47,338 [INFO] PluginManage:359 - Loaded plugin lpbam (category:base,tabindex:0)
+2025-11-29 13:04:47,338 [INFO] PluginManage:310 - Check plugin memorymap
+2025-11-29 13:04:47,356 [INFO] PluginManage:359 - Loaded plugin memorymap (category:base,tabindex:4)
+2025-11-29 13:04:47,356 [INFO] PluginManage:310 - Check plugin pinoutandconfiguration
+2025-11-29 13:04:47,367 [INFO] PluginManage:359 - Loaded plugin pinoutandconfiguration (category:base,tabindex:1)
+2025-11-29 13:04:47,368 [INFO] PluginManage:310 - Check plugin pinoutconfig
+2025-11-29 13:04:47,459 [WARN] SupportedApi:132 - Cannot load RTOS API schema: s4s-elt-must-match.1: The content of 'definitions' must match (annotation?, (simpleType | complexType)?, (unique | key | keyref)*)). A problem was found starting at: attribute.
+2025-11-29 13:04:47,619 [INFO] PluginManage:359 - Loaded plugin pinoutconfig (category:base,tabindex:0)
+2025-11-29 13:04:47,619 [INFO] PluginManage:310 - Check plugin power
+2025-11-29 13:04:47,631 [INFO] PluginManage:359 - Loaded plugin power (category:power,tabindex:4)
+2025-11-29 13:04:47,631 [INFO] PluginManage:310 - Check plugin projectmanager
+2025-11-29 13:04:47,647 [INFO] PluginManage:359 - Loaded plugin projectmanager (category:projectmanager,tabindex:4)
+2025-11-29 13:04:47,647 [INFO] PluginManage:310 - Check plugin rif
+2025-11-29 13:04:47,658 [INFO] PluginManage:359 - Loaded plugin rif (category:base,tabindex:3)
+2025-11-29 13:04:47,658 [INFO] PluginManage:310 - Check plugin thirdparty
+2025-11-29 13:04:47,813 [INFO] PluginManage:359 - Loaded plugin thirdparty (category:base,tabindex:-1)
+2025-11-29 13:04:47,812 [WARN] IntegrityCheckThread:84 - waiting for thirdparty lock release [integrity check]
+2025-11-29 13:04:47,813 [INFO] PluginManage:310 - Check plugin tools
+2025-11-29 13:04:47,813 [INFO] IntegrityCheckThread:86 - entering critical section [integrity check]
+2025-11-29 13:04:47,813 [INFO] ThirdPartyUpdaterWithRetryManager:70 - Updater plugin not ready yet. [1/15]
+2025-11-29 13:04:47,816 [INFO] PluginManage:359 - Loaded plugin tools (category:base,tabindex:7)
+2025-11-29 13:04:47,816 [INFO] PluginManage:310 - Check plugin tutovideos
+2025-11-29 13:04:48,044 [INFO] PluginManage:359 - Loaded plugin tutovideos (category:base,tabindex:-1)
+2025-11-29 13:04:48,044 [INFO] PluginManage:310 - Check plugin updater
+2025-11-29 13:04:48,067 [INFO] PluginManage:359 - Loaded plugin updater (category:base,tabindex:12)
+2025-11-29 13:04:48,067 [INFO] PluginManage:310 - Check plugin userauth
+2025-11-29 13:04:48,073 [INFO] UserAuth:118 - Init User Auth plugin
+2025-11-29 13:04:48,074 [INFO] PluginManage:359 - Loaded plugin userauth (category:base,tabindex:14)
+2025-11-29 13:04:48,074 [INFO] PluginManage:283 - PluginManage : Loaded plugins [18]
+2025-11-29 13:04:48,298 [INFO] PinOutPanel:1589 - setPackage(No Configuration,No Configuration)
+2025-11-29 13:04:48,390 [INFO] CADModel:165 - CPN selected for project level
+2025-11-29 13:04:48,390 [INFO] CADModel:114 - Register for checkConnection events
+2025-11-29 13:04:48,416 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,416 [INFO] PluginManager:220 - loadIPPluginJar : add adc
+2025-11-29 13:04:48,420 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,420 [INFO] PluginManager:220 - loadIPPluginJar : add aes
+2025-11-29 13:04:48,423 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,423 [INFO] PluginManager:220 - loadIPPluginJar : add can
+2025-11-29 13:04:48,426 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,426 [INFO] PluginManager:220 - loadIPPluginJar : add comp
+2025-11-29 13:04:48,430 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,430 [INFO] PluginManager:220 - loadIPPluginJar : add cryp
+2025-11-29 13:04:48,435 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,435 [INFO] PluginManager:220 - loadIPPluginJar : add ddr_ctrl_phy
+2025-11-29 13:04:48,439 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,439 [INFO] PluginManager:220 - loadIPPluginJar : add dfsdm
+2025-11-29 13:04:48,446 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,446 [INFO] PluginManager:220 - loadIPPluginJar : add dma
+2025-11-29 13:04:48,450 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,450 [INFO] PluginManager:220 - loadIPPluginJar : add dma3
+2025-11-29 13:04:48,454 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,454 [INFO] PluginManager:220 - loadIPPluginJar : add extmemmanager
+2025-11-29 13:04:48,456 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,456 [INFO] PluginManager:220 - loadIPPluginJar : add fatfs
+2025-11-29 13:04:48,462 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,462 [INFO] PluginManager:220 - loadIPPluginJar : add fmc
+2025-11-29 13:04:48,470 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,470 [INFO] PluginManager:220 - loadIPPluginJar : add freertos
+2025-11-29 13:04:48,472 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,472 [INFO] PluginManager:220 - loadIPPluginJar : add genericplugin
+2025-11-29 13:04:48,475 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,476 [INFO] PluginManager:220 - loadIPPluginJar : add gfxmmu
+2025-11-29 13:04:48,482 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,482 [INFO] PluginManager:220 - loadIPPluginJar : add gic
+2025-11-29 13:04:48,487 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,488 [INFO] PluginManager:220 - loadIPPluginJar : add gpio
+2025-11-29 13:04:48,492 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,493 [INFO] PluginManager:220 - loadIPPluginJar : add gtzc
+2025-11-29 13:04:48,496 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,496 [INFO] PluginManager:220 - loadIPPluginJar : add hash
+2025-11-29 13:04:48,500 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,500 [INFO] PluginManager:220 - loadIPPluginJar : add i2c
+2025-11-29 13:04:48,504 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,504 [INFO] PluginManager:220 - loadIPPluginJar : add i2s
+2025-11-29 13:04:48,508 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,508 [INFO] PluginManager:220 - loadIPPluginJar : add i3c
+2025-11-29 13:04:48,512 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,512 [INFO] PluginManager:220 - loadIPPluginJar : add ipddr
+2025-11-29 13:04:48,521 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,521 [INFO] PluginManager:220 - loadIPPluginJar : add linkedlist
+2025-11-29 13:04:48,525 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,525 [INFO] PluginManager:220 - loadIPPluginJar : add lorawan
+2025-11-29 13:04:48,528 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,528 [INFO] PluginManager:220 - loadIPPluginJar : add ltdc
+2025-11-29 13:04:48,535 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,536 [INFO] PluginManager:220 - loadIPPluginJar : add mdma
+2025-11-29 13:04:48,541 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,542 [INFO] PluginManager:220 - loadIPPluginJar : add nvic
+2025-11-29 13:04:48,546 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,546 [INFO] PluginManager:220 - loadIPPluginJar : add opamp
+2025-11-29 13:04:48,550 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,550 [INFO] PluginManager:220 - loadIPPluginJar : add openamp
+2025-11-29 13:04:48,555 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,555 [INFO] PluginManager:220 - loadIPPluginJar : add pdm2pcm
+2025-11-29 13:04:48,563 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,566 [INFO] PluginManager:220 - loadIPPluginJar : add plateformsettings
+2025-11-29 13:04:48,569 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,569 [INFO] PluginManager:220 - loadIPPluginJar : add quadspi
+2025-11-29 13:04:48,573 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,574 [INFO] PluginManager:220 - loadIPPluginJar : add radio
+2025-11-29 13:04:48,579 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,580 [INFO] PluginManager:220 - loadIPPluginJar : add resmgrutility
+2025-11-29 13:04:48,583 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,583 [INFO] PluginManager:220 - loadIPPluginJar : add sai
+2025-11-29 13:04:48,587 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,587 [INFO] PluginManager:220 - loadIPPluginJar : add spi
+2025-11-29 13:04:48,594 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,595 [INFO] PluginManager:220 - loadIPPluginJar : add stm32_wpan
+2025-11-29 13:04:48,597 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,597 [INFO] PluginManager:220 - loadIPPluginJar : add tim
+2025-11-29 13:04:48,602 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,602 [INFO] PluginManager:220 - loadIPPluginJar : add touchsensing
+2025-11-29 13:04:48,604 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,605 [INFO] PluginManager:220 - loadIPPluginJar : add tracer_emb
+2025-11-29 13:04:48,607 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,608 [INFO] PluginManager:220 - loadIPPluginJar : add ts
+2025-11-29 13:04:48,611 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,611 [INFO] PluginManager:220 - loadIPPluginJar : add tsc
+2025-11-29 13:04:48,614 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,614 [INFO] PluginManager:220 - loadIPPluginJar : add ucpd
+2025-11-29 13:04:48,618 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,619 [INFO] PluginManager:220 - loadIPPluginJar : add usart
+2025-11-29 13:04:48,624 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2025-11-29 13:04:48,624 [INFO] PluginManager:220 - loadIPPluginJar : add usbx
+2025-11-29 13:04:48,750 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:48,777 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2025-11-29 13:04:48,789 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2025-11-29 13:04:48,797 [INFO] CADModel:165 - CPN selected for project level
+2025-11-29 13:04:48,797 [INFO] CADModel:114 - Register for checkConnection events
+2025-11-29 13:04:48,797 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:48,798 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2025-11-29 13:04:48,957 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:48,959 [INFO] CADModel:165 - CPN selected for project level
+2025-11-29 13:04:48,959 [INFO] CADModel:114 - Register for checkConnection events
+2025-11-29 13:04:48,959 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:48,959 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2025-11-29 13:04:48,963 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,058 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,062 [INFO] DbMcusAds:53 - JSON generation date=Thu Oct 02 16:36:05 ICT 2025 (1759397765645)
+2025-11-29 13:04:49,062 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,103 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2025-11-29 13:04:49,180 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,181 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,182 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,182 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2025-11-29 13:04:49,183 [FATAL] Updater:351 - Updater called before beeing initialized
+2025-11-29 13:04:49,228 [ERROR] Updater:1198 - MainUpdater not yet initialized. External WinMGr cannot be set.
+2025-11-29 13:04:49,231 [INFO] Updater:1134 - Updater Version found : 6.15.0
+2025-11-29 13:04:49,252 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2025-11-29 13:04:49,480 [INFO] MainUpdater:2872 - connection check result : 22
+2025-11-29 13:04:49,481 [INFO] MainUpdater:289 - Updater Check For Update Now.
+2025-11-29 13:04:49,481 [INFO] MicroXplorer:498 - Change Database Version : DB.6.0.150
+2025-11-29 13:04:49,489 [INFO] McuFinderGlobals:63 - Set McuFinder mode to 2 (CubeIDE integrated)
+2025-11-29 13:04:49,489 [INFO] UserAuth:487 - Internet connection configuration mode: 2
+2025-11-29 13:04:49,498 [INFO] UserAuth:487 - Internet connection configuration mode: 2
+2025-11-29 13:04:49,650 [INFO] CheckServerUpdateThread:120 - End of CheckServer Thread
+2025-11-29 13:04:50,993 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENVWB1.1.4.0
+2025-11-29 13:04:51,002 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-ATR-ASTRA1.2.0.2
+2025-11-29 13:04:51,011 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SMBUS.2.1.0
+2025-11-29 13:04:51,038 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-F7.1.1.0
+2025-11-29 13:04:51,045 [WARN] PackLoader:240 - Cannot read IP mode file for Cesanta.I-CUBE-Mongoose.7.19.0
+2025-11-29 13:04:51,053 [WARN] PackLoader:240 - Cannot read IP mode file for WES.I-CUBE-Cesium.1.4.0
+2025-11-29 13:04:51,074 [WARN] PackLoader:240 - Cannot read IP mode file for Infineon.AIROC-Wi-Fi-Bluetooth-STM32.1.7.1
+2025-11-29 13:04:51,099 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7.3.4.0
+2025-11-29 13:04:51,108 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-DISPLAY.3.0.0
+2025-11-29 13:04:51,118 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC10.1.0.0
+2025-11-29 13:04:51,124 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST60.1.1.0
+2025-11-29 13:04:51,129 [WARN] PackLoader:240 - Cannot read IP mode file for emotas.I-CUBE-CANOPEN.1.3.0
+2025-11-29 13:04:51,134 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-STBOX1.2.1.0
+2025-11-29 13:04:51,139 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-SMARTAG2.1.2.0
+2025-11-29 13:04:51,142 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-FLIGHT1.5.1.0
+2025-11-29 13:04:51,150 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2025-11-29 13:04:51,150 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2025-11-29 13:04:51,151 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2025-11-29 13:04:51,152 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2025-11-29 13:04:51,152 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2025-11-29 13:04:51,155 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-WL.2.0.0
+2025-11-29 13:04:51,161 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENV1.5.0.0
+2025-11-29 13:04:51,165 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLE2.3.3.0
+2025-11-29 13:04:51,171 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC9.1.0.0
+2025-11-29 13:04:51,176 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfSSL.5.8.2
+2025-11-29 13:04:51,180 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLE1.7.1.0
+2025-11-29 13:04:51,184 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfMQTT.1.19.2
+2025-11-29 13:04:51,189 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-EEPRMA1.5.2.0
+2025-11-29 13:04:51,195 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST67W61.1.1.0
+2025-11-29 13:04:51,208 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-G0.1.1.0
+2025-11-29 13:04:51,214 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SAFEA1.1.2.2
+2025-11-29 13:04:51,219 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC4.3.0.0
+2025-11-29 13:04:51,227 [WARN] PackLoader:240 - Cannot read IP mode file for EmbeddedOffice.I-CUBE-FS-RTOS.1.0.1
+2025-11-29 13:04:51,231 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-WB05N.2.0.0
+2025-11-29 13:04:51,235 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfTPM.3.8.0
+2025-11-29 13:04:51,241 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TCPP.4.2.0
+2025-11-29 13:04:51,245 [WARN] PackLoader:240 - Cannot read IP mode file for RealThread.X-CUBE-RT-Thread_Nano.4.1.1
+2025-11-29 13:04:51,249 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-ATR-SIGFOX1.3.2.0
+2025-11-29 13:04:51,255 [WARN] PackLoader:240 - Cannot read IP mode file for ITTIA_DB.I-CUBE-ITTIADB.8.9.0
+2025-11-29 13:04:51,259 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AI.10.2.0
+2025-11-29 13:04:51,304 [WARN] PackLoader:240 - Cannot read IP mode file for SEGGER.I-CUBE-embOS.1.3.1
+2025-11-29 13:04:51,361 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ALGOBUILD.1.4.0
+2025-11-29 13:04:51,401 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-MEMS1.11.3.0
+2025-11-29 13:04:51,516 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-PM33A1.1.0.0
+2025-11-29 13:04:51,527 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-F4.1.1.0
+2025-11-29 13:04:51,532 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ISPU.2.1.0
+2025-11-29 13:04:51,543 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-IPS.3.2.0
+2025-11-29 13:04:51,554 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC12.1.0.0
+2025-11-29 13:04:51,567 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-L5.2.0.0
+2025-11-29 13:04:51,574 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC6.3.1.0
+2025-11-29 13:04:51,580 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-FREERTOS.1.3.1
+2025-11-29 13:04:51,585 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TOUCHGFX.4.26.0
+2025-11-29 13:04:51,590 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-STAIOTCFT.1.0.0
+2025-11-29 13:04:51,595 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-DPower.1.3.0
+2025-11-29 13:04:51,608 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : LAN8742 Phy interface Condition cause : null
+2025-11-29 13:04:51,608 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-L4.2.0.0
+2025-11-29 13:04:51,609 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2025-11-29 13:04:51,610 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2025-11-29 13:04:51,610 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2025-11-29 13:04:51,616 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SFXS2LP1.4.0.0
+2025-11-29 13:04:51,624 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLEMGR.4.1.0
+2025-11-29 13:04:51,635 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,635 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,636 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-WB.2.0.0
+2025-11-29 13:04:51,637 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,637 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,637 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,637 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,638 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2025-11-29 13:04:51,642 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-GNSS1.7.0.1
+2025-11-29 13:04:51,647 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : Cortex-A Device cause : null
+2025-11-29 13:04:51,657 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2025-11-29 13:04:51,657 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2025-11-29 13:04:51,657 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2025-11-29 13:04:51,664 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SUBG2.5.0.0
+2025-11-29 13:04:51,686 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7RS.1.1.0
+2025-11-29 13:04:51,698 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-G4.2.0.0
+2025-11-29 13:04:51,703 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfSSH.1.4.20
+2025-11-29 13:04:51,707 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC7.2.0.0
+2025-11-29 13:04:51,711 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ALS.1.0.2
+2025-11-29 13:04:51,716 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-STSE01.1.0.0
+2025-11-29 13:04:51,725 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TOF1.3.4.3
+2025-11-29 13:04:51,735 [INFO] ThirdParty:978 - Integrity check success = true
+2025-11-29 13:04:51,735 [INFO] IntegrityCheckThread:100 - exiting critical section [integrity check]
+2025-11-29 13:04:51,735 [INFO] IntegrityCheckThread:103 - End integrity checks thread
+2025-11-29 13:28:32,582 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:28:32,583 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:28:32,584 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:28:33,056 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:28:33,056 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:28:33,057 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:17,927 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:17,928 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:17,928 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:18,016 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:18,017 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:18,017 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:32,269 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:32,269 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:32,270 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:46,613 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:46,614 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:35:46,615 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,090 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,091 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,091 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,168 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,168 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:37:36,169 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,759 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,760 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,761 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,841 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,841 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:38:38,841 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:07,910 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:07,911 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:07,911 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:08,030 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:08,032 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:46:08,033 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,106 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,107 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,108 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,187 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,188 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:48:30,188 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,676 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,677 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,678 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,763 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,764 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:51:58,765 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,836 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,837 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,838 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,917 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,924 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:53:56,925 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,690 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,691 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,692 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,769 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,770 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 13:56:18,770 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:30,981 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:30,982 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:30,983 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:31,072 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:31,073 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:00:31,073 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,335 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,336 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,337 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,422 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,422 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:02:32,423 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,385 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,386 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,386 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,469 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,469 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:36,470 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:39,680 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:39,681 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:07:39,681 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,000 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,001 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,002 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,086 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,087 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:17:25,088 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,901 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,902 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,902 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,981 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,982 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:20:33,982 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,418 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,419 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,420 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,498 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,499 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:22:10,499 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,079 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,080 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,080 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,161 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,161 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 14:25:45,161 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:14,986 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:14,987 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:14,988 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:15,349 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:15,350 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:41:15,350 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,200 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,201 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,201 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,294 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,296 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:43:34,296 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,609 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,610 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,611 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,709 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,710 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:45:56,710 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,138 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,139 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,140 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,219 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,220 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:47:46,220 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,237 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,238 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,239 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,319 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,320 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:50:52,320 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:40,990 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:40,991 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:40,991 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:41,085 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:41,086 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 15:55:41,086 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:06,916 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:06,918 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:06,919 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:07,005 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:07,006 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:01:07,007 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,624 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,625 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,626 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,716 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,717 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:04:21,717 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:19,858 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:19,859 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:19,859 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:31,556 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:31,556 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:31,557 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:45,117 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:45,117 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:35:45,118 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,209 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,209 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,210 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,300 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,300 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:36:30,300 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,877 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,878 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,879 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,959 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,960 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:39:58,960 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,415 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,416 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,416 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,505 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,506 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:54:13,506 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,569 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,570 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,570 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,652 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,654 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 16:58:05,654 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,898 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,899 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,899 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,990 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,991 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com
+2025-11-29 17:00:00,991 [ERROR] ConfigurationRetriever:142 - IOException on connection: sw-center.st.com

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete 5 resources" deleteContents="false" description="Delete 5 resources" element1="/Test_FOC/App/api/Driver_tb67h450.c" element2="/Test_FOC/App/api/Driver_tb67h450.h" element3="/Test_FOC/App/api/Encoder_mt6701.c" element4="/Test_FOC/App/api/Encoder_mt6701.h" element5="/Test_FOC/App/api/sin_map.h" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="5" stamp="1763884673891"/>
+</session>

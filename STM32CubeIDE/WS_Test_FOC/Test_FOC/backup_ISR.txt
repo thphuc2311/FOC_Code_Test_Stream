@@ -1,0 +1,56 @@
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+	timeStart = DWT->CYCCNT;
+	if(htim->Instance == TIM5)
+	{
+		// 20kHz callback
+//		SetFocCurrentVector(cnt, ampe);
+		angleData = GetAngle();
+		angleDataConverted = angleData * 3; // 51200/16300
+
+		static bool isFirstCalled = true;
+		if (isFirstCalled)
+		{
+			isFirstCalled = false;
+			realLapPosition = (int32_t)angleDataConverted;
+			realLapPositionLast = (int32_t)angleDataConverted;
+			realPosition = (int32_t)angleDataConverted;
+			realPositionLast = (int32_t)angleDataConverted;
+		}
+
+//		int32_t deltaLapPosition;
+		realLapPositionLast = realLapPosition;
+		realLapPosition = (int32_t)angleDataConverted;
+
+		deltaLapPosition = realLapPosition - realLapPositionLast;
+		if (deltaLapPosition > (51200 >> 1) )
+			deltaLapPosition -= 51200;
+		else if (deltaLapPosition < -(51200 >> 1) )
+			deltaLapPosition += 51200;
+
+		// Naive-Position calculate
+		realPositionLast = realPosition;
+		realPosition += deltaLapPosition;
+
+		estVelocityIntegral += (
+				(realPosition - realPositionLast) * 20000
+				+ ((estVelocity << 5 ) -  estVelocity)
+				); // loc tich phan
+//		if ((realPosition - realPositionLast) < 0) GPIOA->BSRR = LED_Pin;
+
+		estVelocity = estVelocityIntegral >> 5;
+		estVelocityIntegral -= (estVelocity << 5);
+		estVelocity_debug = estVelocity;
+		// Estimate Position
+		estLeadPosition = CompensateAdvancedAngle(estVelocity);
+		estPosition = realPosition + estLeadPosition;
+
+		CalcSoftGoal(-1000);
+		softVelocity = goVelocity;
+
+		CalcPidToOutput(softVelocity);
+
+	}
+	timeEnd = DWT->CYCCNT;
+	delataTime = (timeEnd - timeStart);
+}

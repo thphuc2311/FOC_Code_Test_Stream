@@ -1,0 +1,13 @@
+../Core/Src/main.c:110:6:HAL_TIM_PeriodElapsedCallback	5
+../Core/Src/main.c:165:9:round_int32	2
+../Core/Src/main.c:170:6:CalcVelocityIntegral	1
+../Core/Src/main.c:177:6:CalcSoftGoal	10
+../Core/Src/main.c:227:6:Position_CalcSoftGoal	34
+../Core/Src/main.c:369:6:CalcPositionIntegral	1
+../Core/Src/main.c:376:9:CompensateAdvancedAngle	10
+../Core/Src/main.c:405:6:CalcCurrentToOutput	3
+../Core/Src/main.c:420:6:CalcPidToOutput	7
+../Core/Src/main.c:451:6:CalcDceToOutput	9
+../Core/Src/main.c:491:5:main	2
+../Core/Src/main.c:576:6:SystemClock_Config	3
+../Core/Src/main.c:626:6:Error_Handler	1

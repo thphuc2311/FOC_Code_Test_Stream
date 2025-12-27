@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<item key="replaceBarOpen" value="false"/>
+	<list key="searchhistory">
+		<item value="ratedVelocity"/>
+		<item value="trackVelocity"/>
+		<item value="softPosition"/>
+		<item value="go_velocity"/>
+		<item value="go_location"/>
+		<item value="context-&gt;config.motionParams.ratedCurrent"/>
+		<item value="config-&gt;"/>
+		<item value="estVelocityIntegral"/>
+		<item value="ctrl"/>
+		<item value="uwTick"/>
+		<item value="16383"/>
+		<item value="51200"/>
+		<item value="HAL_TIM_PeriodElapsedCallback"/>
+		<item value="ElapsedCallback"/>
+		<item value="HAL_TIM_PWM_Start"/>
+	</list>
+	<list key="replacehistory">
+		<item value="(1000)"/>
+		<item value="51200"/>
+		<item value="16383"/>
+	</list>
+</section>
