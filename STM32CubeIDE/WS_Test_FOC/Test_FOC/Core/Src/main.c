@@ -38,7 +38,10 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS  51200   /* 200 steps x 256 micro-steps */
+#define CONTROL_FREQUENCY                 20000   /* Hz – must match TIM5 reload period */
+#define SOFT_DIVIDE_NUM                   256     /* quarter-circle offset for 90-deg FOC lead */
+#define RATED_CURRENT_MA                  1000    /* mA – peak winding current limit */
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -49,54 +52,46 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-volatile int16_t SinValA, SinValB;
+/* Encoder raw reading */
 volatile uint16_t angleData = 0;
-volatile uint16_t angleDataConverted = 0;
-volatile int32_t deltaLapPosition = 0;
-volatile uint16_t cnt = 0;
-volatile int16_t ampe = 0;
-volatile int32_t estVelocityIntegral=0, estVelocity=0, softVelocity = 0;
-int32_t estVelocity_debug = 0;
-volatile int32_t estPosition=0,focCurrent = 0, focPosition = 0, goalVelocity = 0, estLeadPosition = 0;
-volatile int32_t realPosition=0, realPositionLast=0;
+
+/* Position tracking */
 volatile int32_t realLapPosition = 0, realLapPositionLast = 0;
-volatile int32_t velocityIntegral = 0, trackVelocity = 0, goVelocity = 0, ratedVelocityAcc = 0, velocityAcc = 0, ratedVelocity = 0, speedLockingBrake = 0;
-volatile int32_t go_location = 0, trackPosition = 0, goalPosition = 0, go_velocity = 0, softPosition = 0, positionIntegral = 0;
-volatile float quickVelocityDownAcc = 0.0f;
-volatile uint32_t timeStart = 0, timeEnd = 0, delataTime = 0;
+volatile int32_t realPosition    = 0, realPositionLast    = 0;
+
+/* Velocity estimation (integer IIR) */
+volatile int32_t estVelocityIntegral = 0, estVelocity = 0;
+
+/* Lead-angle compensation -> estimated rotor position */
+volatile int32_t estLeadPosition = 0, estPosition = 0;
+
+/* Control set-points */
+volatile int32_t goalVelocity = 0;   /* desired velocity [subdivisions/s], set from main loop */
+volatile int32_t softVelocity = 0;   /* ramped velocity fed to PID */
+
+/* FOC output */
+volatile int32_t focCurrent = 0, focPosition = 0;
+
+/* Motion-planner state (velocity ramp) */
+volatile int32_t velocityIntegral = 0, trackVelocity = 0, goVelocity = 0;
+volatile int32_t velocityAcc      = 0;   /* acceleration step [subdivisions/s per tick] */
+volatile int32_t ratedVelocity    = 0;   /* maximum velocity  [subdivisions/s]           */
+
+/* Driver debug symbols – declared extern in Driver_tb67h450.c */
 int16_t SinMapValues_PhaseA_debug1 = 0, SinMapValues_PhaseB_debug1 = 0;
 int16_t SinMapValues_PhaseA_debug2 = 0, SinMapValues_PhaseB_debug2 = 0;
+
+/* PID controller state (velocity loop) */
 typedef struct
 {
-  bool kpValid, kiValid, kdValid;
-  int32_t kp, ki, kd;
-  int32_t vError, vErrorLast;
-  int32_t outputKp, outputKi, outputKd;
-  int32_t integralRound;
-  int32_t integralRemainder;
-  int32_t output;
+    int32_t kp, ki, kd;
+    int32_t vError, vErrorLast;
+    int32_t outputKp, outputKi, outputKd;
+    int32_t integralRound, integralRemainder;
+    int32_t output;
 } PID_t;
 
-typedef struct
-{
-	int32_t kp, kv, ki, kd;
-	int32_t pError, vError;
-	int32_t outputKp, outputKi, outputKd;
-	int32_t integralRound;
-	int32_t integralRemainder;
-	int32_t output;
-} DCE_t;
-
 volatile PID_t pid;
-volatile DCE_t dce;
-
-void CalcPidToOutput(int32_t _speed);
-void CalcDceToOutput(int32_t _location, int32_t _speed);
-int32_t CompensateAdvancedAngle(int32_t _vel);
-void CalcSoftGoal(int32_t _goalVelocity);
-void Position_CalcSoftGoal(int32_t _goalPosition);
-int32_t round_int32(float fltVal);
-void CalcPositionIntegral(int32_t value);
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -107,81 +102,33 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-	timeStart = DWT->CYCCNT;
-	if(htim->Instance == TIM5)
-	{
-		// 20kHz callback
-		SetFocCurrentVector(cnt, ampe);
-		angleData = GetAngle();
-		angleDataConverted = angleData*3; // 51200/16300
 
-		static bool isFirstCalled = true;
-		if (isFirstCalled)
-		{
-			isFirstCalled = false;
-			realLapPosition = (int32_t)angleDataConverted;
-			realLapPositionLast = (int32_t)angleDataConverted;
-			realPosition = (int32_t)angleDataConverted;
-			realPositionLast = (int32_t)angleDataConverted;
-		}
-
-		realLapPositionLast = realLapPosition;
-		realLapPosition = (int32_t)angleDataConverted;
-
-		deltaLapPosition = realLapPosition - realLapPositionLast;
-		if (deltaLapPosition > (51200 >> 1) )
-			deltaLapPosition -= 51200;
-		else if (deltaLapPosition < -(51200 >> 1) )
-			deltaLapPosition += 51200;
-
-		// Naive-Position calculate
-		realPositionLast = realPosition;
-		realPosition += deltaLapPosition;
-
-		estVelocityIntegral = ((float)(realPosition - realPositionLast))/(0.00005);
-		estVelocity += 0.01 * (estVelocityIntegral - estVelocity);
-		estVelocity_debug = round_int32(estVelocity);
-
-		// Estimate Position
-		estLeadPosition = CompensateAdvancedAngle(estVelocity);
-		estPosition = realPosition + estLeadPosition;
-
-//		CalcPidToOutput(softVelocity);
-//		CalcSoftGoal(-10000);
-//		softVelocity = goVelocity;
-
-		Position_CalcSoftGoal(goalPosition);
-		softPosition = go_location;
-		softVelocity = go_velocity;
-		CalcDceToOutput(softPosition, softVelocity);
-
-	}
-	timeEnd = DWT->CYCCNT;
-	delataTime = (timeEnd - timeStart);
-}
-
-int32_t round_int32(float fltVal)
-{
-	return (fltVal >= 0.0f) ? ((int32_t)(fltVal + 0.5f)):((int32_t)(fltVal - 0.5f));
-}
-
-void CalcVelocityIntegral(int32_t _velocity)
+/*
+ * CalcVelocityIntegral
+ * Integrates _velocity into trackVelocity using a sub-step accumulator so
+ * fractional increments are preserved at 20 kHz.
+ */
+static void CalcVelocityIntegral(int32_t _velocity)
 {
     velocityIntegral += _velocity;
-    trackVelocity += velocityIntegral / 20000;
-    velocityIntegral = velocityIntegral % 20000;
+    trackVelocity    += velocityIntegral / CONTROL_FREQUENCY;
+    velocityIntegral  = velocityIntegral % CONTROL_FREQUENCY;
 }
 
-void CalcSoftGoal(int32_t _goalVelocity)
+/*
+ * CalcSoftGoal  (velocity ramp generator – MODE_PWM_VELOCITY)
+ * Smoothly accelerates / decelerates trackVelocity toward _goalVelocity
+ * using the configured velocityAcc step.
+ */
+static void CalcSoftGoal(int32_t _goalVelocity)
 {
     int32_t deltaVelocity = _goalVelocity - trackVelocity;
 
     if (deltaVelocity == 0)
     {
         trackVelocity = _goalVelocity;
-    } else if (deltaVelocity > 0)
+    }
+    else if (deltaVelocity > 0)
     {
         if (trackVelocity >= 0)
         {
@@ -189,18 +136,20 @@ void CalcSoftGoal(int32_t _goalVelocity)
             if (trackVelocity >= _goalVelocity)
             {
                 velocityIntegral = 0;
-                trackVelocity = _goalVelocity;
+                trackVelocity    = _goalVelocity;
             }
-        } else
+        }
+        else
         {
             CalcVelocityIntegral(velocityAcc);
             if (trackVelocity >= 0)
             {
                 velocityIntegral = 0;
-                trackVelocity = 0;
+                trackVelocity    = 0;
             }
         }
-    } else if (deltaVelocity < 0)
+    }
+    else   /* deltaVelocity < 0 */
     {
         if (trackVelocity <= 0)
         {
@@ -208,193 +157,48 @@ void CalcSoftGoal(int32_t _goalVelocity)
             if (trackVelocity <= _goalVelocity)
             {
                 velocityIntegral = 0;
-                trackVelocity = _goalVelocity;
+                trackVelocity    = _goalVelocity;
             }
-        } else
+        }
+        else
         {
             CalcVelocityIntegral(-velocityAcc);
             if (trackVelocity <= 0)
             {
                 velocityIntegral = 0;
-                trackVelocity = 0;
+                trackVelocity    = 0;
             }
         }
     }
 
-    goVelocity = (int32_t) trackVelocity;
+    goVelocity = trackVelocity;
 }
 
-void Position_CalcSoftGoal(int32_t _goalPosition)
+/*
+ * CompensateAdvancedAngle
+ * Returns an advance offset in subdivisions to compensate rotor phase lag
+ * at speed. Coefficients from the DPS-encoder reference design; re-measure
+ * when changing sensor type.
+ */
+static int32_t CompensateAdvancedAngle(int32_t _vel)
 {
-    int32_t deltaPosition = _goalPosition - trackPosition;
-
-    if (deltaPosition == 0)
-    {
-        if ((trackVelocity >= -speedLockingBrake) && (trackVelocity <= speedLockingBrake))
-        {
-            velocityIntegral = 0;
-            trackVelocity = 0;
-            positionIntegral = 0;
-        } else if (trackVelocity > 0)
-        {
-            CalcVelocityIntegral(-ratedVelocityAcc);
-            if (trackVelocity <= 0)
-            {
-                velocityIntegral = 0;
-                trackVelocity = 0;
-            }
-        } else if (trackVelocity < 0)
-        {
-            CalcVelocityIntegral(ratedVelocityAcc);
-            if (trackVelocity >= 0)
-            {
-                velocityIntegral = 0;
-                trackVelocity = 0;
-            }
-        }
-    } else
-    {
-        if (trackVelocity == 0)
-        {
-            if (deltaPosition > 0)
-            {
-                CalcVelocityIntegral(ratedVelocityAcc);
-            } else
-            {
-                CalcVelocityIntegral(-ratedVelocityAcc);
-            }
-        } else if ((deltaPosition > 0) && (trackVelocity > 0))
-        {
-            if (trackVelocity <= ratedVelocity)
-            {
-                auto need_down_location = (int32_t) ((float) trackVelocity *
-                                                     (float) trackVelocity *
-                                                     (float) quickVelocityDownAcc);
-                if (abs(deltaPosition) > need_down_location)
-                {
-                    if (trackVelocity < ratedVelocity)
-                    {
-                        CalcVelocityIntegral(ratedVelocityAcc);
-                        if (trackVelocity >= ratedVelocity)
-                        {
-                            velocityIntegral = 0;
-                            trackVelocity = ratedVelocity;
-                        }
-                    } else if (trackVelocity > ratedVelocity)
-                    {
-                        CalcVelocityIntegral(-ratedVelocityAcc);
-                    }
-                } else
-                {
-                    CalcVelocityIntegral(-ratedVelocityAcc);
-                    if (trackVelocity <= 0)
-                    {
-                        velocityIntegral = 0;
-                        trackVelocity = 0;
-                    }
-                }
-            } else
-            {
-                CalcVelocityIntegral(-ratedVelocityAcc);
-                if (trackVelocity <= 0)
-                {
-                    velocityIntegral = 0;
-                    trackVelocity = 0;
-                }
-            }
-        } else if ((deltaPosition < 0) && (trackVelocity < 0))
-        {
-            if (trackVelocity >= -ratedVelocity)
-            {
-                auto need_down_location = (int32_t) ((float) trackVelocity *
-                                                     (float) trackVelocity *
-                                                     (float) quickVelocityDownAcc);
-                if (abs(deltaPosition) > need_down_location)
-                {
-                    if (trackVelocity > -ratedVelocity)
-                    {
-                        CalcVelocityIntegral(-ratedVelocityAcc);
-                        if (trackVelocity <= -ratedVelocity)
-                        {
-                            velocityIntegral = 0;
-                            trackVelocity = -ratedVelocity;
-                        }
-                    } else if (trackVelocity < -ratedVelocity)
-                    {
-                        CalcVelocityIntegral(ratedVelocityAcc);
-                    }
-                } else
-                {
-                    CalcVelocityIntegral(ratedVelocityAcc);
-                    if (trackVelocity >= 0)
-                    {
-                        velocityIntegral = 0;
-                        trackVelocity = 0;
-                    }
-                }
-            } else
-            {
-                CalcVelocityIntegral(ratedVelocityAcc);
-                if (trackVelocity >= 0)
-                {
-                    velocityIntegral = 0;
-                    trackVelocity = 0;
-                }
-            }
-        } else if ((deltaPosition < 0) && (trackVelocity > 0))
-        {
-            CalcVelocityIntegral(-ratedVelocityAcc);
-            if (trackVelocity <= 0)
-            {
-                velocityIntegral = 0;
-                trackVelocity = 0;
-            }
-        } else if (((deltaPosition > 0) && (trackVelocity < 0)))
-        {
-            CalcVelocityIntegral(ratedVelocityAcc);
-            if (trackVelocity >= 0)
-            {
-                velocityIntegral = 0;
-                trackVelocity = 0;
-            }
-        }
-    }
-
-    CalcPositionIntegral(trackVelocity);
-
-    go_location = (int32_t) trackPosition;
-    go_velocity = (int32_t) trackVelocity;
-}
-
-void CalcPositionIntegral(int32_t value)
-{
-    positionIntegral += value;
-    trackPosition += positionIntegral / 20000;
-    positionIntegral = positionIntegral % 20000;
-}
-
-int32_t CompensateAdvancedAngle(int32_t _vel)
-{
-    /*
-     * The code is for DPS series sensors, need to measured and renew for TLE5012/MT6816.
-     */
-
     int32_t compensate;
 
     if (_vel < 0)
     {
-        if (_vel > -100000) compensate = 0;
-        else if (_vel > -1300000) compensate = (((_vel + 100000) * 262) >> 20) - 0;
+        if      (_vel > -100000)  compensate = 0;
+        else if (_vel > -1300000) compensate = (((_vel + 100000)  * 262) >> 20);
         else if (_vel > -2200000) compensate = (((_vel + 1300000) * 105) >> 20) - 300;
-        else compensate = (((_vel + 2200000) * 52) >> 20) - 390;
+        else                      compensate = (((_vel + 2200000) *  52) >> 20) - 390;
 
         if (compensate < -430) compensate = -430;
-    } else
+    }
+    else
     {
-        if (_vel < 100000) compensate = 0;
-        else if (_vel < 1300000) compensate = (((_vel - 100000) * 262) >> 20) + 0;
+        if      (_vel < 100000)  compensate = 0;
+        else if (_vel < 1300000) compensate = (((_vel - 100000)  * 262) >> 20);
         else if (_vel < 2200000) compensate = (((_vel - 1300000) * 105) >> 20) + 300;
-        else compensate = (((_vel - 2200000) * 52) >> 20) + 390;
+        else                     compensate = (((_vel - 2200000) *  52) >> 20) + 390;
 
         if (compensate > 430) compensate = 430;
     }
@@ -402,84 +206,128 @@ int32_t CompensateAdvancedAngle(int32_t _vel)
     return compensate;
 }
 
-void CalcCurrentToOutput(int32_t current)
+/*
+ * CalcCurrentToOutput
+ * Maps the desired current magnitude to a FOC vector 90 deg ahead (positive
+ * current) or behind (negative current) the estimated rotor position, then
+ * drives the TB67H450 via SetFocCurrentVector.
+ */
+static void CalcCurrentToOutput(int32_t current)
 {
-  focCurrent = current;
+    focCurrent = current;
 
-//	if (focCurrent > 0) focPosition = (focPosition > 200*256)?0:(focPosition+1); // ahead phase of 90°
-//	else if (focCurrent < 0) focPosition = (focPosition <= 0)?51200:(focPosition-1); // behind phase of 90°
-//	else focPosition = estPosition;
+    if      (focCurrent > 0) focPosition = estPosition + SOFT_DIVIDE_NUM;  /* lead  90 deg */
+    else if (focCurrent < 0) focPosition = estPosition - SOFT_DIVIDE_NUM;  /* lag   90 deg */
+    else                     focPosition = estPosition;
 
-	if (focCurrent > 0) focPosition = estPosition + 256; // ahead phase of 90°
-	else if (focCurrent < 0) focPosition = estPosition - 256; // behind phase of 90°
-	else focPosition = estPosition;
-
-  SetFocCurrentVector(focPosition, focCurrent);
+    SetFocCurrentVector((uint32_t)focPosition, focCurrent);
 }
 
-void CalcPidToOutput(int32_t _speed)
+/*
+ * CalcPidToOutput  (velocity PID – MODE_PWM_VELOCITY)
+ * Computes PID output from the error between softVelocity and estVelocity,
+ * then calls CalcCurrentToOutput to drive the FOC vector.
+ */
+static void CalcPidToOutput(int32_t _speed)
 {
-	pid.kp = 5, pid.ki = 25, pid.kd = 0;
+    pid.kp = 5;
+    pid.ki = 25;
+    pid.kd = 0;
 
     pid.vErrorLast = pid.vError;
-    pid.vError = _speed - round_int32(estVelocity);
-    if (pid.vError > (1024 * 1024)) pid.vError = (1024 * 1024);
-    if (pid.vError < (-1024 * 1024)) pid.vError = (-1024 * 1024);
-    pid.outputKp = ((pid.kp) * (pid.vError));
+    pid.vError     = _speed - estVelocity;
+    if (pid.vError >  (1024 * 1024)) pid.vError =  (1024 * 1024);
+    if (pid.vError < -(1024 * 1024)) pid.vError = -(1024 * 1024);
 
-    pid.integralRound += (pid.ki * pid.vError);
+    pid.outputKp = pid.kp * pid.vError;
+
+    pid.integralRound    += pid.ki * pid.vError;
     pid.integralRemainder = pid.integralRound >> 10;
-    pid.integralRound -= (pid.integralRemainder << 10);
-    pid.outputKi += pid.integralRemainder;
-    // integralRound limitation is  ratedCurrent*1024
-    if (pid.outputKi > 1000 /*context->config.motionParams.ratedCurrent*/ << 10)
-        pid.outputKi = 1000 /*context->config.motionParams.ratedCurrent*/ << 10;
-    else if (pid.outputKi < -(1000 /*context->config.motionParams.ratedCurrent*/ << 10))
-        pid.outputKi = -(1000 /*context->config.motionParams.ratedCurrent*/ << 10);
+    pid.integralRound    -= (pid.integralRemainder << 10);
+    pid.outputKi         += pid.integralRemainder;
+    if (pid.outputKi >  (RATED_CURRENT_MA << 10)) pid.outputKi =  (RATED_CURRENT_MA << 10);
+    if (pid.outputKi < -(RATED_CURRENT_MA << 10)) pid.outputKi = -(RATED_CURRENT_MA << 10);
 
     pid.outputKd = pid.kd * (pid.vError - pid.vErrorLast);
 
     pid.output = (pid.outputKp + pid.outputKi + pid.outputKd) >> 10;
-    if (pid.output > 1000 /*context->config.motionParams.ratedCurrent*/)
-        pid.output = 1000 /*context->config.motionParams.ratedCurrent*/;
-    else if (pid.output < -1000 /*context->config.motionParams.ratedCurrent*/)
-        pid.output = -1000 /*context->config.motionParams.ratedCurrent*/;
+    if (pid.output >  RATED_CURRENT_MA) pid.output =  RATED_CURRENT_MA;
+    if (pid.output < -RATED_CURRENT_MA) pid.output = -RATED_CURRENT_MA;
 
     CalcCurrentToOutput(pid.output);
 }
 
-void CalcDceToOutput(int32_t _location, int32_t _speed)
+/*
+ * HAL callback: 20 kHz timer interrupt – main FOC control tick.
+ * Implements the MODE_PWM_VELOCITY path from the Ctrl-Step-Driver reference:
+ *   1. Read encoder
+ *   2. First-call position seed
+ *   3. Wrap-around lap position update
+ *   4. Multi-turn (naive) position accumulation
+ *   5. Integer IIR velocity estimation
+ *   6. Lead-angle compensation -> estimated position
+ *   7. Velocity PID -> FOC current vector
+ *   8. Soft-goal (trapezoidal ramp) update for next tick
+ */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-	dce.kp = 200, dce.kv = 80, dce.ki = 300, dce.kd = 250,
+    if (htim->Instance == TIM5)
+    {
+        /* 1. Read encoder */
+        angleData = GetAngle();
+        uint16_t angleDataConverted = (uint16_t)(angleData * 3); /* approx x(51200/16384) */
 
-    dce.pError = _location - estPosition;
-    if (dce.pError > (3200)) dce.pError = (3200);   // limited pError to 1/16r (51200/16)
-    if (dce.pError < (-3200)) dce.pError = (-3200);
-    dce.vError = (_speed - estVelocity) >> 7;
-    if (dce.vError > (4000)) dce.vError = (4000);   // limited vError
-    if (dce.vError < (-4000)) dce.vError = (-4000);
+        /* 2. First-call initialisation – seed position tracking */
+        static bool isFirstCalled = true;
+        if (isFirstCalled)
+        {
+            isFirstCalled       = false;
+            realLapPosition     = (int32_t)angleDataConverted;
+            realLapPositionLast = (int32_t)angleDataConverted;
+            realPosition        = (int32_t)angleDataConverted;
+            realPositionLast    = (int32_t)angleDataConverted;
+            return;
+        }
 
-    dce.outputKp = dce.kp * dce.pError;
+        /* 3. Update lap position with wrap-around handling */
+        realLapPositionLast = realLapPosition;
+        realLapPosition     = (int32_t)angleDataConverted;
 
-    dce.integralRound += (dce.ki * dce.pError + dce.kv * dce.vError);
-    dce.integralRemainder = dce.integralRound >> 7;
-    dce.integralRound -= (dce.integralRemainder << 7);
-    dce.outputKi += dce.integralRemainder;
-    // limited to ratedCurrent * 1024, should be TUNED when use different scene
-    if (dce.outputKi > 1000 /*context->config.motionParams.ratedCurrent*/ << 10)
-        dce.outputKi = 1000 /*context->config.motionParams.ratedCurrent*/ << 10;
-    else if (dce.outputKi < -(1000 /*context->config.motionParams.ratedCurrent*/ << 10))
-        dce.outputKi = -(1000 /*context->config.motionParams.ratedCurrent*/ << 10);
+        int32_t deltaLapPosition = realLapPosition - realLapPositionLast;
+        if (deltaLapPosition >  (MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS >> 1))
+            deltaLapPosition -= MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
+        else if (deltaLapPosition < -(MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS >> 1))
+            deltaLapPosition += MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;
 
-    dce.outputKd = ((dce.kd) * (dce.vError));
+        /* 4. Accumulate multi-turn (naive) position */
+        realPositionLast = realPosition;
+        realPosition    += deltaLapPosition;
 
-    dce.output = (dce.outputKp + dce.outputKi + dce.outputKd) >> 10;
-    if (dce.output > 1000 /*context->config.motionParams.ratedCurrent*/)
-        dce.output = 1000 /*context->config.motionParams.ratedCurrent*/;
-    else if (dce.output < -1000 /*context->config.motionParams.ratedCurrent*/)
-        dce.output = -1000 /*context->config.motionParams.ratedCurrent*/;
+        /*
+         * 5. Estimate velocity – integer IIR low-pass filter
+         *    accumulator += deltaPos * Fs  +  estVelocity * 31
+         *    estVelocity  = accumulator >> 5  (divide by 32)
+         *    Remainder kept in accumulator to preserve sub-unit precision.
+         */
+        estVelocityIntegral += (realPosition - realPositionLast) * CONTROL_FREQUENCY
+                               + ((estVelocity << 5) - estVelocity);
+        estVelocity          = estVelocityIntegral >> 5;
+        estVelocityIntegral -= (estVelocity << 5);
 
-    CalcCurrentToOutput(dce.output);
+        /* 6. Lead-angle compensation -> estimated rotor position */
+        estLeadPosition = CompensateAdvancedAngle(estVelocity);
+        estPosition     = realPosition + estLeadPosition;
+
+        /* 7. MODE_PWM_VELOCITY: velocity PID -> FOC current vector */
+        CalcPidToOutput(softVelocity);
+
+        /* 8. Clamp goalVelocity then advance the soft goal (ramp) for next tick */
+        int32_t clampedVel = goalVelocity;
+        if (clampedVel >  ratedVelocity) clampedVel =  ratedVelocity;
+        if (clampedVel < -ratedVelocity) clampedVel = -ratedVelocity;
+        CalcSoftGoal(clampedVel);
+        softVelocity = goVelocity;
+    }
 }
 
 /* USER CODE END 0 */
@@ -521,15 +369,9 @@ int main(void)
   HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);
   HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_3);
   HAL_TIM_Base_Start_IT(&htim5);
-  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-  DWT->CYCCNT = 0;
-  DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
-  ratedVelocityAcc = 300*51200;
-  quickVelocityDownAcc = 0.5f / (float) ratedVelocityAcc;
-  velocityAcc = 50*51200;
-  speedLockingBrake = ratedVelocityAcc/1000;
-  ratedVelocity = 20*51200;
+  velocityAcc   = 50 * MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;  /* ramp step per tick */
+  ratedVelocity = 20 * MOTOR_ONE_CIRCLE_SUBDIVIDE_STEPS;  /* max speed: 20 rev/s */
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -542,29 +384,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-//	for(uint16_t i=0;i<=sin_pi_m2_dpix;i++)
-//	{
-//		SinValA = abs(sin_pi_m2[i & (0x000003FF)]);
-//		SinValB = abs(sin_pi_m2[(i+256) & (0x000003FF)]);
-//		HAL_Delay(10);
-//	}
-//
-//	  static bool a = true;
-//	  if(a == true)
-//	  {
-//		  if (cnt > 60000) {a = false;}
-//		  else {cnt = cnt + 20; ampe = 500;}
-//	  }
-//	  else
-//	  {
-//		  if (cnt <= 1) {a = true;}
-//		  else {cnt = cnt - 20; ampe = -500;}
-//	  }
-
-	  cnt++;
-	  ampe = 500;
-	  if (cnt > 51200) {cnt = 0;}
-	  HAL_Delay(1);
+    goalVelocity = -10000;  /* target: -10000 subdivisions/s (~-0.2 rev/s); adjust as needed */
+    HAL_Delay(1);
   }
   /* USER CODE END 3 */
 }
